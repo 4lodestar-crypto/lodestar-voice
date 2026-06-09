@@ -78,7 +78,7 @@ fun BackendEditorScreen(existingId: String?, onDone: () -> Unit) {
 
     var type by remember { mutableStateOf(existing?.type ?: BackendType.HERMES_API_SERVER) }
     var displayName by remember { mutableStateOf(existing?.displayName ?: defaultName(type)) }
-    var baseUrl by remember { mutableStateOf(existing?.baseUrl.orEmpty()) }
+    var baseUrl by remember { mutableStateOf(existing?.baseUrl ?: "http://100.99.183.96:8787/v1") }
     var token by remember { mutableStateOf(existing?.apiKeyOrToken.orEmpty()) }
     var host by remember { mutableStateOf(existing?.host.orEmpty()) }
     var port by remember { mutableStateOf(existing?.port?.toString().orEmpty()) }
